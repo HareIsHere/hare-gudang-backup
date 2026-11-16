@@ -14,6 +14,7 @@ import {
     Layers,
     Database,
     Cpu,
+    Store,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -36,6 +37,7 @@ import { index as pricesIndex } from '@/routes/master/prices';
 import { index as productsIndex } from '@/routes/master/products/data';
 import { index as productSpecificationsIndex } from '@/routes/master/products/specifications';
 import { index as projectsIndex } from '@/routes/master/projects/data';
+import { index as vendorsIndex } from '@/routes/master/vendors';
 import { index as worksiteCategoriesIndex } from '@/routes/master/worksites/categories';
 import { index as worksitesIndex } from '@/routes/master/worksites/data';
 import { index as procurementIndex } from '@/routes/procurement';
@@ -122,6 +124,11 @@ export function AppSidebar() {
             title: 'Prices',
             href: pricesIndex().url,
             icon: Tag,
+        },
+        {
+            title: 'Vendors',
+            href: vendorsIndex().url,
+            icon: Store,
         },
     ];
 

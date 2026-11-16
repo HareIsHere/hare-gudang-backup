@@ -8,6 +8,7 @@ use App\Http\Controllers\Master\PriceController;
 use App\Http\Controllers\Master\ProductController;
 use App\Http\Controllers\Master\ProductSpecificationController;
 use App\Http\Controllers\Master\ProjectController;
+use App\Http\Controllers\Master\VendorController;
 use App\Http\Controllers\Master\WorksiteCategoryController;
 use App\Http\Controllers\Master\WorksiteController;
 use App\Http\Controllers\ProcurementRequestController;
@@ -105,6 +106,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->only(['index', 'store', 'update', 'destroy'])
             ->names('products.specifications')
             ->parameters(['specifications' => 'specification']);
+
+        Route::resource('vendors', VendorController::class)
+            ->only(['index', 'store', 'update', 'destroy']);
 
         // Prices
         Route::resource('prices', PriceController::class)
