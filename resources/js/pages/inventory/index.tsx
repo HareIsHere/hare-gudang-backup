@@ -79,14 +79,14 @@ export default function InventoryIndex({
         <>
             <Head title="Inventory" />
             <div className="p-6">
-                <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+                <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:flex-wrap md:items-center">
                     <div>
                         <h1 className="text-3xl font-bold tracking-tight">
                             Inventory Management
                         </h1>
                     </div>
                     {isAdmin && (
-                        <div className="flex gap-2">
+                        <div className="flex max-w-full flex-wrap gap-2">
                             {user.role === 'super_admin' && (
                                 <>
                                     <ManageWarehousesDialog
