@@ -55,6 +55,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::patch('/requests/{inventoryRequest}/status', [InventoryRequestController::class, 'updateStatus'])->name('requests.update-status');
             Route::delete('/requests/{id}', [InventoryRequestController::class, 'destroy'])->name('requests.destroy');
             Route::get('/mutations', [InventoryMutationController::class, 'index'])->name('mutations.index');
+            Route::get('/mutations/report', [InventoryMutationController::class, 'report'])->name('mutations.report');
         });
 
         Route::post('/warehouses/assign', [WarehouseController::class, 'assignUser'])->name('warehouses.assign');

@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import MutationExportDialog from '@/components/mutation-export-dialog';
 import { Badge } from '@/components/ui/badge';
 import WarehouseFilter from '@/components/warehouse-filter';
 import { index as mutationsIndex } from '@/routes/admin/mutations';
@@ -8,23 +9,31 @@ export default function MutationsIndex({
     mutations,
     warehouses,
     filters,
+    timezone,
 }: {
     mutations: InventoryMutation[];
     warehouses: Warehouse[];
     filters: { warehouse_id: number | null };
+    timezone: string;
 }) {
     return (
         <>
             <Head title="Inventory Mutation Log" />
             <div className="p-6">
-                <div className="mb-6">
-                    <h1 className="text-2xl font-bold tracking-tight">
-                        Inventory Mutation Log
-                    </h1>
-                    <p className="text-neutral-500 dark:text-neutral-400">
-                        A comprehensive history of all inventory movements
-                        including stock-ins, fulfillments, and transfers.
-                    </p>
+                <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                        <h1 className="text-2xl font-bold tracking-tight">
+                            Inventory Mutation Log
+                        </h1>
+                        <p className="text-neutral-500 dark:text-neutral-400">
+                            A comprehensive history of all inventory movements
+                            including stock-ins, fulfillments, and transfers.
+                        </p>
+                    </div>
+                    <MutationExportDialog
+                        warehouses={warehouses}
+                        timezone={timezone}
+                    />
                 </div>
 
                 <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
