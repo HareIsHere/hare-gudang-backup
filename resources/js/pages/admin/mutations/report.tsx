@@ -54,7 +54,7 @@ export default function MutationReport({
             />
             <style>
                 {
-                    '@page inventory-mutation-report { size: A4 landscape; margin: 12mm; }'
+                    '@page inventory-mutation-report { size: A4 landscape; margin: 0 12mm; }'
                 }
             </style>
             <div className="mb-6 flex flex-wrap gap-2 print:hidden">
@@ -67,7 +67,7 @@ export default function MutationReport({
                     </Button>
                 )}
             </div>
-            <section className="print:[page:inventory-mutation-report]">
+            <section className="print:box-decoration-clone print:py-[12mm] print:[page:inventory-mutation-report]">
                 <header className="mb-5 wrap-anywhere">
                     <h1 className="text-2xl font-bold">
                         Inventory Mutation Log
